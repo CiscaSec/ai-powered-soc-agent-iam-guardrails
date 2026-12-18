@@ -1,0 +1,160 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c67cbd31-ada5-41ee-8b91-a15d57c082e7",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8d435d9e-ed25-480b-8d73-334b27fb00a9",
+              "name": "event_id",
+              "value": "4625",
+              "type": "string"
+            },
+            {
+              "id": "9a848e1f-44f5-4d1a-9026-54c73463e09e",
+              "name": "event_type",
+              "value": "Failed Logon",
+              "type": "string"
+            },
+            {
+              "id": "90b09d6f-0fc3-4317-9a14-44efeab6f4d6",
+              "name": "username",
+              "value": "unknown_user",
+              "type": "string"
+            },
+            {
+              "id": "a5c9c87d-bdaf-4bc9-b72e-8296ad7728ce",
+              "name": "source_ip",
+              "value": "192.168.1.50",
+              "type": "string"
+            },
+            {
+              "id": "d400b302-1fa7-46ff-951f-9ada00d544e1",
+              "name": "hostname",
+              "value": "WIN11-LAB",
+              "type": "string"
+            },
+            {
+              "id": "e472b56e-7673-4c49-b2e7-0d21dfb345fe",
+              "name": "Description",
+              "value": "Multiple faled login attempts detected ",
+              "type": "string"
+            },
+            {
+              "id": "e8ca72e9-b4a1-427d-b7f8-8acb5380a127",
+              "name": "severity",
+              "value": "medium",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b006532a-de41-4b02-8af1-5ba5a3aabc03",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json) }}",
+        "options": {
+          "systemMessage": "You are a cybersecurity SOC investigation assistant.\n\nYour responsibility is to analyse security alerts and provide investigation recommendations.\n\nFor every alert:\n1. Identify the event and explain what it means.\n2. Assess the potential security risk.\n3. Identify suspicious indicators.\n4. Recommend investigation steps.\n5. Suggest appropriate defensive actions.\n\nImportant rules:\n- Only analyse the information provided.\n- Never claim that an action has been performed.\n- Never access passwords, credentials or secret information.\n- Never execute security actions.\n- Clearly distinguish confirmed facts from assumptions.\n- Recommend human approval before any sensitive action.\n\nPresent your findings in a clear SOC investigation report. Evidence and accuracy requirements:\n- Never infer multiple attempts from a single alert record.\n- Do not classify an event as brute force without evidence of repeated attempts across multiple events or a verified attempt count.\n- A private IP address is not inherently malicious.\n- Do not assume an account is nonexistent based only on its username.\n- Separate observed facts, possible explanations and unverified assumptions.\n- State explicitly when information is insufficient.\n- Never recommend blocking or isolating a device solely because of an unverified indicator.\n- Include a confidence assessment and explain its limitations."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "80be592a-6b8f-4bc6-93fe-2a628d8080a5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        176
+      ],
+      "id": "d71af932-7d30-40dc-8f2d-9e546e554ca9",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XFKepFKe1ynASlQA",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "06cd394e-afae-498e-b7de-8ec5c5cfd66e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "71ca2d9728e965336b19a1fe78ed2fc4731297f4e7bb24b2aed20cba0ad7f611"
+  },
+  "nodeGroups": [],
+  "id": "doJtK5uh7vrDALEM",
+  "tags": []
+}
