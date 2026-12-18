@@ -81,3 +81,13 @@ No real credentials or sensitive security information should be committed to thi
 ## Project Objective
 
 Build and document a practical AI-assisted SOC investigation system that combines security monitoring, AI reasoning, identity and access management controls, and human oversight.
+## Project Screenshots
+
+### 1. Workflow Architecture
+![AI SOC Agent Workflow](screenshots/workflow-architecture.png)
+
+### 2. Successful Execution
+![Successful n8n Workflow Execution](screenshots/successful-execution.png)
+
+### 3. AI-Generated SOC Investigation Report
+![SOC Investigation Report](screenshots/soc-investigation-report.png)
