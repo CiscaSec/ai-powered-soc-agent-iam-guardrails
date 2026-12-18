@@ -81,6 +81,28 @@ No real credentials or sensitive security information should be committed to thi
 ## Project Objective
 
 Build and document a practical AI-assisted SOC investigation system that combines security monitoring, AI reasoning, identity and access management controls, and human oversight.
+
+## Architecture and Workflow
+
+The workflow follows this sequence:
+
+1. **Manual Trigger:** Starts the n8n workflow.
+2. **Edit Fields:** Supplies a simulated Windows security alert (Event ID 4625).
+3. **AI Agent:** Receives the alert data and performs an initial investigation.
+4. **Google Gemini Chat Model:** Analyses the alert and generates the investigation report.
+5. **Human Review:** A security analyst reviews the findings and approves any sensitive response actions.
+
+### Investigation Output
+
+The agent produces:
+- Alert interpretation and risk assessment.
+- Observed facts and possible explanations.
+- Evidence gaps and limitations.
+- Recommended investigation steps.
+- Confidence assessment.
+- Defensive recommendations requiring human oversight.
+
+**Current limitation:** The workflow uses simulated alert data. Live Wazuh and Sysmon integration has not yet been implemented.
 ## Project Screenshots
 
 ### 1. Workflow Architecture
